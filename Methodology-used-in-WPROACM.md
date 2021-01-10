@@ -203,11 +203,10 @@ interval contains the actual value) for each Australian demographic
 breakdown. The spline model significantly outperforms the ETS and weekly
 average across all genders and age categories.
 
-|  **Country: Age group   |  **Average (PI %)**   |  **ETS (PI %)** | **spline (PI %)** |
+|  **Country: Age group**   |  **Average (PI %)**   |  **ETS (PI %)** | **spline (PI %)** |
 | :---| :--- | :--- | :--- |
 |   AUS: Female 0-44 |   49           |   75           |   92           |
-|   AUS: Female  |   55           |   75           |   92           |
-|   45-64        |                |                |                |
+|   AUS: Female  45-64  |   55           |   75           |   92           |
 |   AUS: Female  |   38           |   81           |   96           |
 |   65-74        |                |                |                |
 |   AUS: Female  |   64           |   74           |   94           |
