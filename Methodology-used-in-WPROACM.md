@@ -97,9 +97,9 @@ fit to the recorded counts (the first term) with the smoothness of
 function <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)"> that minimizes
 <img src="https://render.githubusercontent.com/render/math?math=\text{PSE}_{\gamma}\left( \text{trend} \right)"> provides a balanced
 representation of the trend. It prioritizes smoothness of
-<img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ ">over the closeness of fit of
-<img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ ">to the recorded all-cause mortality.
-Note that the traditional estimator, <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)">, is
+<img src="https://render.githubusercontent.com/render/math?math=trend\left( t \right)">over the closeness of fit of
+<img src="https://render.githubusercontent.com/render/math?math=trend\left( t \right)">to the recorded all-cause mortality.
+Note that the traditional estimator, <img src="https://render.githubusercontent.com/render/math?math=trend\left( t \right)">, is
 the minimizer with <img src="https://render.githubusercontent.com/render/math?math=\gamma = 0">, that is, with no penalty for lack of
 smoothness. Like <img src="https://render.githubusercontent.com/render/math?math=\tau,"> the choice of <img src="https://render.githubusercontent.com/render/math?math=\gamma"> is subjective. As for
 the annual cycle, we choose to maximize the ability to predict
