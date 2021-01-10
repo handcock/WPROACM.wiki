@@ -28,23 +28,23 @@ counts and expected counts for that week.
 *Current Model*
 
 To fix ideas, consider the case of females, aged 65-74 years in
-Australia. Let $y_{t}$ be the count for week $t = 1,\ldots,T$ with
-$t = 1,\ldots,\ 260$ being the period January 1, 2015 to December
-31^st^, 2020. We model $y_{t}$ as a random variable following a
-negative-binomial distribution with mean parameter $\lambda_{t}$. We
+Australia. Let <img src="https://render.githubusercontent.com/render/math?math=y_{t}"> be the count for week <img src="https://render.githubusercontent.com/render/math?math=t = 1,\ldots,T"> with
+<img src="https://render.githubusercontent.com/render/math?math=t = 1,\ldots,\ 260"> being the period January 1, 2015 to December
+31^st^, 2020. We model <img src="https://render.githubusercontent.com/render/math?math=y_{t}"> as a random variable following a
+negative-binomial distribution with mean parameter <img src="https://render.githubusercontent.com/render/math?math=\lambda_{t}">. We
 make this choice rather than a Poisson distribution to account for
 overdispersion in the counts. The overdispersion parameter is itself
-estimated from the data and the mean parameters $\lambda_{t}$ are
+estimated from the data and the mean parameters <img src="https://render.githubusercontent.com/render/math?math=\lambda_{t}"> are
 modelled as
 
 <img src="https://render.githubusercontent.com/render/math?math=\log\ \lambda_{t}\  = c\left( t \right) + \text{trend}\left( t \right) + X_{t}\beta">
 
-where $c\left( t \right)\ $represents the annual cycle in all-cause
-mortality and $\text{trend}\left( t \right)\ $is the curvilinear trend
-of all-cause mortality over time. The annual cycle $c\left( t \right)$
+where <img src="https://render.githubusercontent.com/render/math?math=c\left( t \right)"> represents the annual cycle in all-cause
+mortality and <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ ">is the curvilinear trend
+of all-cause mortality over time. The annual cycle <img src="https://render.githubusercontent.com/render/math?math=c\left( t \right)">
 is modeled as a cyclic cubic spline function (Wegman and Wright 1983) of
 time with a period of 52 weeks (that is,
-$c\left( t \right) = \ c\left( t + 52 \right)$). A spline is a piecewise
+<img src="https://render.githubusercontent.com/render/math?math=c\left( t \right) = \ c\left( t + 52 \right)">). A spline is a piecewise
 polynomial. Conceptually, one can imagine a high-degree polynomial
 capable of crossing through every data point. Such a polynomial would
 likely overfit the observed data, meaning it may not predict well using
@@ -52,28 +52,28 @@ new data. Splines allow many low-degree (degree three, in this case)
 polynomials to fit the data in pieces. This achieves a good fit to the
 data without the risk of overfitting.
 
-Specifically, $c_{t}$ is modeled as a piecewise cubic polynomial that
+Specifically, <img src="https://render.githubusercontent.com/render/math?math=c_{t}"> is modeled as a piecewise cubic polynomial that
 has a continuous second derivative, is continuous, has continuous
-$1^{\text{st}}$ and $2^{\text{nd}}$ derivatives at 52 week cycles and
+<img src="https://render.githubusercontent.com/render/math?math=1^{\text{st}}"> and <img src="https://render.githubusercontent.com/render/math?math=2^{\text{nd}}"> derivatives at 52 week cycles and
 best fits the recorded all-cause mortality while being smooth. The
-specific criterion for the last feature is to choose $c_{t}$ to minimize
+specific criterion for the last feature is to choose <img src="https://render.githubusercontent.com/render/math?math=c_{t}"> to minimize
 the penalized square error (PSE):
 
-$$\text{PSE}_{\tau}\left( c \right) = \log\text{-}\text{restricted}\text{-}\text{likelihood}\ \left( y,X,\ t = 1,\ldots,\ T \right) + \tau\int_{0}^{52}{c^{''}\left\lbrack s \right\rbrack^{2}}\text{ds}\text{\ \ \ \ \ \ \ \ \ \ \ }\tau\  > \ 0$$
+<img src="https://render.githubusercontent.com/render/math?math=">\text{PSE}_{\tau}\left( c \right) = \log\text{-}\text{restricted}\text{-}\text{likelihood}\ \left( y,X,\ t = 1,\ldots,\ T \right) + \tau\int_{0}^{52}{c^{''}\left\lbrack s \right\rbrack^{2}}\text{ds}\text{\ \ \ \ \ \ \ \ \ \ \ }\tau\  > \ 0">
 
-where $c^{''}\left\lbrack s \right\rbrack$ is the $2^{\text{nd}}$
-derivative of $c\left\lbrack s \right\rbrack$ and $\tau$ is a smoothing
+where <img src="https://render.githubusercontent.com/render/math?math=c^{''}\left\lbrack s \right\rbrack"> is the <img src="https://render.githubusercontent.com/render/math?math=2^{\text{nd}}">
+derivative of <img src="https://render.githubusercontent.com/render/math?math=c\left\lbrack s \right\rbrack"> and <img src="https://render.githubusercontent.com/render/math?math=\tau"> is a smoothing
 parameter, chosen to balance the closeness of fit to the recorded counts
-(the first term) with the smoothness of $c\left\lbrack s \right\rbrack$
+(the first term) with the smoothness of <img src="https://render.githubusercontent.com/render/math?math=c\left\lbrack s \right\rbrack">
 (the second term). Hence, choosing the function
-$c\left\lbrack s \right\rbrack$ that minimizes
-$\text{PSE}_{\tau}\left( c \right)$ provides a balanced representation
+<img src="https://render.githubusercontent.com/render/math?math=c\left\lbrack s \right\rbrack"> that minimizes
+<img src="https://render.githubusercontent.com/render/math?math=\text{PSE}_{\tau}\left( c \right)"> provides a balanced representation
 of the annual cycle. It prioritizes smoothness of
-$c\left\lbrack s \right\rbrack$ over the closeness of fit of
-$c\left\lbrack s \right\rbrack$ to the recorded all-cause mortality.
-Note that the traditional estimator, $c\left\lbrack s \right\rbrack$, is
-the minimizer with $\tau = 0$, that is, with no penalty for lack of
-smoothness. The choice of $\tau$ is subjective. In this work we choose
+<img src="https://render.githubusercontent.com/render/math?math=c\left\lbrack s \right\rbrack"> over the closeness of fit of
+<img src="https://render.githubusercontent.com/render/math?math=c\left\lbrack s \right\rbrack"> to the recorded all-cause mortality.
+Note that the traditional estimator, <img src="https://render.githubusercontent.com/render/math?math=c\left\lbrack s \right\rbrack">, is
+the minimizer with <img src="https://render.githubusercontent.com/render/math?math=\tau = 0">, that is, with no penalty for lack of
+smoothness. The choice of <img src="https://render.githubusercontent.com/render/math?math=\tau"> is subjective. In this work we choose
 to maximize the ability to predict unrecorded all-cause mortality
 counts. Specifically, we use Generalized Cross Validation (GCV) (Craven
 and Wahba 1979) to choose, and the R package mgcv by Simon Wood for
@@ -82,32 +82,32 @@ optimal smoothest annual cycle chosen to maximize the likelihood of the
 observed all-causes mortality.
 
 A similar approach is taken to the curvilinear trend
-$\text{trend}\left( t \right).$ It is modeled as a (non-cyclic) cubic
+<img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)."> It is modeled as a (non-cyclic) cubic
 spline function, specifically, as a piecewise cubic polynomial that has
 a continuous second derivative, is continuous, and best fits the
 recorded all-cause mortality while being smooth. The specific criterion
-for the last feature is to choose $\text{trend}\left( t \right)\ $ to
+for the last feature is to choose <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ "> to
 minimize the penalized square error (PSE):
 
-$$\text{PSE}_{\gamma}\left( \text{trend} \right) = \log\text{-}\text{restricted}\text{-}\text{likelihood}\ \left( y,X,\ t = 1,\ldots,\ T \right) + \gamma\int_{0}^{260}{\text{trend}^{''}\left\lbrack t \right\rbrack^{2}}\text{dt}\text{\ \ \ \ \ \ \ \ \ \ \ }\gamma\  > \ 0$$
+<img src="https://render.githubusercontent.com/render/math?math=">\text{PSE}_{\gamma}\left( \text{trend} \right) = \log\text{-}\text{restricted}\text{-}\text{likelihood}\ \left( y,X,\ t = 1,\ldots,\ T \right) + \gamma\int_{0}^{260}{\text{trend}^{''}\left\lbrack t \right\rbrack^{2}}\text{dt}\text{\ \ \ \ \ \ \ \ \ \ \ }\gamma\  > \ 0">
 
-where $\text{trend}^{''}\left\lbrack t \right\rbrack$ is the
-$2^{\text{nd}}$ derivative of $\text{trend}\left( t \right)\ $and
-$\gamma$ is a smoothing parameter, chosen to balance the closeness of
+where <img src="https://render.githubusercontent.com/render/math?math=\text{trend}^{''}\left\lbrack t \right\rbrack"> is the
+<img src="https://render.githubusercontent.com/render/math?math=2^{\text{nd}}"> derivative of <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ ">and
+<img src="https://render.githubusercontent.com/render/math?math=\gamma"> is a smoothing parameter, chosen to balance the closeness of
 fit to the recorded counts (the first term) with the smoothness of
-$\text{trend}\left( t \right)$ (the second term). Hence, choosing the
-function $\text{trend}\left( t \right)$ that minimizes
-$\text{PSE}_{\gamma}\left( \text{trend} \right)$ provides a balanced
+<img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)"> (the second term). Hence, choosing the
+function <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)"> that minimizes
+<img src="https://render.githubusercontent.com/render/math?math=\text{PSE}_{\gamma}\left( \text{trend} \right)"> provides a balanced
 representation of the trend. It prioritizes smoothness of
-$\text{trend}\left( t \right)\ $over the closeness of fit of
-$\text{trend}\left( t \right)\ $to the recorded all-cause mortality.
-Note that the traditional estimator, $\text{trend}\left( t \right)$, is
-the minimizer with $\gamma = 0$, that is, with no penalty for lack of
-smoothness. Like $\tau,$ the choice of $\gamma$ is subjective. As for
+<img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ ">over the closeness of fit of
+<img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ ">to the recorded all-cause mortality.
+Note that the traditional estimator, <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)">, is
+the minimizer with <img src="https://render.githubusercontent.com/render/math?math=\gamma = 0">, that is, with no penalty for lack of
+smoothness. Like <img src="https://render.githubusercontent.com/render/math?math=\tau,"> the choice of <img src="https://render.githubusercontent.com/render/math?math=\gamma"> is subjective. As for
 the annual cycle, we choose to maximize the ability to predict
 unrecorded all-cause mortality counts by using the Generalized Cross
 Validation criterion. The model allows for arbitrary time-varying
-covariates, $X_{t}.$ Including both the date and period allows for the
+covariates, <img src="https://render.githubusercontent.com/render/math?math=X_{t}."> Including both the date and period allows for the
 model to detect trends across years and within years.
 
 ~~Poisson~~ Negative-binomial regression is a natural choice in that we
@@ -120,7 +120,7 @@ This particular negative-binomial regression model is a generalized
 additive model (GAM) in that it uses smoothing functions for the
 predictor variables. Since the date and period are input as discrete
 values, they are smoothed using cubic splines, a common smoothing
-technique. The parameters $\beta$ and the splines themselves are found
+technique. The parameters <img src="https://render.githubusercontent.com/render/math?math=\beta"> and the splines themselves are found
 through restricted maximum likelihood estimation (REML). GAMs are a type
 of generalized linear model, which are generalizations of ordinary
 linear regression that allow for the response variable to have error
