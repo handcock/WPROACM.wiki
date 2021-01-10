@@ -257,10 +257,8 @@ average across all genders and age categories.
 Table 1: Prediction interval accuracy for all Australian age/gender
 groups.
 
-[/images/Figure_1.png){width="7.067716535433071in"
-height="7.013888888888889in"}
+[/images/Figure_1.png | Figure 1: Weekly prediction intervals for Australian females aged 65-74.]
 
-Figure 1: Weekly prediction intervals for Australian females aged 65-74.
 
 Another way to check the validity of the model is to look at the length
 of the prediction intervals. The intervals should be long enough to
