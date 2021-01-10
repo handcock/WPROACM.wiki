@@ -207,47 +207,21 @@ average across all genders and age categories.
 | :---| :--- | :--- | :--- |
 |   AUS: Female 0-44 |   49           |   75           |   92           |
 |   AUS: Female  45-64  |   55           |   75           |   92           |
-|   AUS: Female  |   38           |   81           |   96           |
-|   65-74        |                |                |                |
-|   AUS: Female  |   64           |   74           |   94           |
-|   75-84        |                |                |                |
-|   AUS: Female  |   66           |   70           |   98           |
-|   85 and over  |                |                |                |
-|   AUS: Female  |   60           |   77           |   98           |
-|   Total        |                |                |                |
-|   AUS: Male    |   53           |   77           |   91           |
-|   0-44         |                |                |                |
-|   AUS: Male    |   66           |   70           |   98           |
-|   45-64        |                |                |                |
-|   AUS: Male    |   62           |   64           |   94           |
-|   65-74        |                |                |                |
-|----------------|----------------|----------------|----------------|
-|   AUS: Male    |   49           |   66           |   94           |
-|   75-84        |                |                |                |
-|----------------|----------------|----------------|----------------|
-|   AUS: Male 85 |   45           |   66           |   94           |
-|   and over     |                |                |                |
-|----------------|----------------|----------------|----------------|
-|   AUS: Male    |   47           |   74           |   96           |
-|   Total        |                |                |                |
-|----------------|----------------|----------------|----------------|
-|   AUS: Total   |   53           |   70           |   89           |
-|   0-44         |                |                |                |
-|----------------|----------------|----------------|----------------|
-|   AUS: Total   |   55           |   75           |   94           |
-|   45-64        |                |                |                |
-|----------------|----------------|----------------|----------------|
-|   AUS: Total   |   57           |   79           |   98           |
-|   65-74        |                |                |                |
-|----------------|----------------|----------------|----------------|
-|   AUS: Total   |   49           |   64           |   91           |
-|   75-84        |                |                |                |
-|----------------|----------------|----------------|----------------|
-|   AUS: Total   |   57           |   72           |   96           |
-|   85 and over  |                |                |                |
-|----------------|----------------|----------------|----------------|
-|   AUS: Total   |   51           |   68           |   100          |
-|   Total        |                |                |                |
+|   AUS: Female 65-74  |   38           |   81           |   96           |
+|   AUS: Female 75-84 |   64           |   74           |   94           |
+|   AUS: Female 85 and over |   66           |   70           |   98           |
+|   AUS: Female Total |   60           |   77           |   98           |
+|   AUS: Male  0-44   |   53           |   77           |   91           |
+|   AUS: Male 45-64     |   66           |   70           |   98           |
+|   AUS: Male 65-74     |   62           |   64           |   94           |
+|   AUS: Male 75-84      |   49           |   66           |   94           |
+|   AUS: Male 85 and over |   45           |   66           |   94           |
+|   AUS: Male Total      |   47           |   74           |   96           |
+|   AUS: Total  0-44   |   53           |   70           |   89           |
+|   AUS: Total  45-64 |   55           |   75           |   94           |      |
+|   AUS: Total  75-84      |   49           |   64           |   91           |
+|   AUS: Total    85 and over   |   57           |   72           |   96           |
+|   AUS: Total  Total    |   51           |   68           |   100          |
 |----------------|----------------|----------------|----------------|
 |   median %     |   54           |   73           |   94           |
 |----------------|----------------|----------------|----------------|
@@ -258,7 +232,7 @@ Table 1: Prediction interval accuracy for all Australian age/gender
 groups.
 
 [[/images/Figure_1.png | Figure 1: Weekly prediction intervals for Australian females aged 65-74.]]
-
+**Figure 1: Weekly prediction intervals for Australian females aged 65-74.**
 
 Another way to check the validity of the model is to look at the length
 of the prediction intervals. The intervals should be long enough to
