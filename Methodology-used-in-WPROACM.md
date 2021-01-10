@@ -243,10 +243,8 @@ groups) that the spline intervals are longer than its counterparts. The
 significant increase in the uncertainty surrounding the older age
 categories is something that will be looked into.
 
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > **Country /  | > **Average    | > **ETS (PI    | > **spline (PI |
-| > Age group**  | > (PI          | > length)**    | > length)**    |
-|                | > length)**    |                |                |
+|  **Country: Age group**   |  **Average (PI %)**   |  **ETS (PI %)** | **spline (PI %)** |
+| :---| :--- | :--- | :--- |
 %2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 8.9          | > 20           | > 20           |
 | > 0-44         |                |                |                |
@@ -308,7 +306,7 @@ categories is something that will be looked into.
 | > mean length  | > 56.1         | > 83           | > 115          |
 %2B----------------%2B----------------%2B----------------%2B----------------%2B
 
-Table 2: Prediction interval length for all Australian age/gender
+**Table 2: Prediction interval length for all Australian age/gender**
 groups.
 
 **References**
