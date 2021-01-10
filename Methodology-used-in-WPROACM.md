@@ -42,7 +42,7 @@ mortality and <img src="https://render.githubusercontent.com/render/math?math=tr
 of all-cause mortality over time. The annual cycle <img src="https://render.githubusercontent.com/render/math?math=c\left( t \right)">
 is modeled as a cyclic cubic spline function (Wegman and Wright 1983) of
 time with a period of 52 weeks (that is,
-<img src="https://render.githubusercontent.com/render/math?math=c\left( t \right) = \ c\left( t~~ +~~ 52 \right)">). A spline is a piecewise
+<img src="https://render.githubusercontent.com/render/math?math=c\left( t \right) = \ c\left( t\ \  + \ \  52 \right)">). A spline is a piecewise
 polynomial. Conceptually, one can imagine a high-degree polynomial
 capable of crossing through every data point. Such a polynomial would
 likely overfit the observed data, meaning it may not predict well using
@@ -57,7 +57,7 @@ best fits the recorded all-cause mortality while being smooth. The
 specific criterion for the last feature is to choose <img src="https://render.githubusercontent.com/render/math?math=c_{t}"> to minimize
 the penalized square error (PSE):
 
-<img src="https://render.githubusercontent.com/render/math?math=PSE_{\tau}\left( c \right) = log-restricted-likelihood\ \left( y,X,\ t = 1,\ldots,\ T \right) + \tau\int_{0}^{52}{c^{''}\left\lbrack s \right\rbrack^{2}}ds\ \ \ \ \ \ \ \ \ \ \ \tau\  > \ 0">
+<img src="https://render.githubusercontent.com/render/math?math=PSE_{\tau}\left( c \right) = log-restricted-likelihood\ \left( y,X,\ t = 1,\ldots,\ T \right)\ \ \  +\ \ \ \ \tau\int_{0}^{52}{c^{''}\left\lbrack s \right\rbrack^{2}}ds\ \ \ \ \ \ \ \ \ \ \ \tau\  > \ 0">
 
 where <img src="https://render.githubusercontent.com/render/math?math=c^{''}\left\lbrack s \right\rbrack"> is the <img src="https://render.githubusercontent.com/render/math?math=2^{\text{nd}}">
 derivative of <img src="https://render.githubusercontent.com/render/math?math=c\left\lbrack s \right\rbrack"> and <img src="https://render.githubusercontent.com/render/math?math=\tau"> is a smoothing
