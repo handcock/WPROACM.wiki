@@ -203,7 +203,6 @@ interval contains the actual value) for each Australian demographic
 breakdown. The spline model significantly outperforms the ETS and weekly
 average across all genders and age categories.
 
-|----------------|----------------|----------------|----------------|
 |  **Country **  |  **Average **  |  **ETS (PI%)** | **spline (PI%)** |
 | **Age group**  |  **(PI %)**    |                |                |
 |----------------|----------------|----------------|----------------|
