@@ -35,14 +35,14 @@ overdispersion in the counts. The overdispersion parameter is itself
 estimated from the data and the mean parameters <img src="https://render.githubusercontent.com/render/math?math=\lambda_{t}"> are
 modelled as
 
-<img src="https://render.githubusercontent.com/render/math?math=\log\ \lambda_{t}\  = c\left( t \right) \+ \text{trend}\left( t \right) \+ X_{t}\beta">
+<img src="https://render.githubusercontent.com/render/math?math=\log\ \lambda_{t}\  = c\left( t \right) %2B\text{trend}\left( t \right) \%2B X_{t}\beta">
 
 where <img src="https://render.githubusercontent.com/render/math?math=c\left( t \right)"> represents the annual cycle in all-cause
 mortality and <img src="https://render.githubusercontent.com/render/math?math=trend\left( t \right)">is the curvilinear trend
 of all-cause mortality over time. The annual cycle <img src="https://render.githubusercontent.com/render/math?math=c\left( t \right)">
 is modeled as a cyclic cubic spline function (Wegman and Wright 1983) of
 time with a period of 52 weeks (that is,
-<img src="https://render.githubusercontent.com/render/math?math=c\left( t \right) = \ c\left( t\ \  + \ \  52 \right)">). A spline is a piecewise
+<img src="https://render.githubusercontent.com/render/math?math=c\left( t \right) = \ c\left( t\ \  %2B \ \  52 \right)">). A spline is a piecewise
 polynomial. Conceptually, one can imagine a high-degree polynomial
 capable of crossing through every data point. Such a polynomial would
 likely overfit the observed data, meaning it may not predict well using
@@ -57,7 +57,7 @@ best fits the recorded all-cause mortality while being smooth. The
 specific criterion for the last feature is to choose <img src="https://render.githubusercontent.com/render/math?math=c_{t}"> to minimize
 the penalized square error (PSE):
 
-<img src="https://render.githubusercontent.com/render/math?math=PSE_{\tau}\left( c \right) = log-restricted-likelihood\ \left( y,X,\ t = 1,\ldots,\ T \right)\ \ \  +\ \ \ \ \tau\int_{0}^{52}{c^{''}\left\lbrack s \right\rbrack^{2}}ds\ \ \ \ \ \ \ \ \ \ \ \tau\  > \ 0">
+<img src="https://render.githubusercontent.com/render/math?math=PSE_{\tau}\left( c \right) = log-restricted-likelihood\ \left( y,X,\ t = 1,\ldots,\ T \right)\ \ \  %2B\ \ \ \ \tau\int_{0}^{52}{c^{''}\left\lbrack s \right\rbrack^{2}}ds\ \ \ \ \ \ \ \ \ \ \ \tau\  > \ 0">
 
 where <img src="https://render.githubusercontent.com/render/math?math=c^{''}\left\lbrack s \right\rbrack"> is the <img src="https://render.githubusercontent.com/render/math?math=2^{\text{nd}}">
 derivative of <img src="https://render.githubusercontent.com/render/math?math=c\left\lbrack s \right\rbrack"> and <img src="https://render.githubusercontent.com/render/math?math=\tau"> is a smoothing
@@ -87,7 +87,7 @@ recorded all-cause mortality while being smooth. The specific criterion
 for the last feature is to choose <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ "> to
 minimize the penalized square error (PSE):
 
-<img src="https://render.githubusercontent.com/render/math?math=">\text{PSE}_{\gamma}\left( \text{trend} \right) = \log\text{-}\text{restricted}\text{-}\text{likelihood}\ \left( y,X,\ t = 1,\ldots,\ T \right) + \gamma\int_{0}^{260}{\text{trend}^{''}\left\lbrack t \right\rbrack^{2}}\text{dt}\text{\ \ \ \ \ \ \ \ \ \ \ }\gamma\  > \ 0">
+<img src="https://render.githubusercontent.com/render/math?math=">\text{PSE}_{\gamma}\left( \text{trend} \right) = \log\text{-}\text{restricted}\text{-}\text{likelihood}\ \left( y,X,\ t = 1,\ldots,\ T \right) %2B \gamma\int_{0}^{260}{\text{trend}^{''}\left\lbrack t \right\rbrack^{2}}\text{dt}\text{\ \ \ \ \ \ \ \ \ \ \ }\gamma\  > \ 0">
 
 where <img src="https://render.githubusercontent.com/render/math?math=\text{trend}^{''}\left\lbrack t \right\rbrack"> is the
 <img src="https://render.githubusercontent.com/render/math?math=2^{\text{nd}}"> derivative of <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ ">and
@@ -203,68 +203,68 @@ interval contains the actual value) for each Australian demographic
 breakdown. The spline model significantly outperforms the ETS and weekly
 average across all genders and age categories.
 
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > **Country /  | > **Average    | > **ETS (PI    | > **spline (PI |
 | > Age group**  | > (PI %)**     | > %)**         | > %)**         |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 49           | > 75           | > 92           |
 | > 0-44         |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 55           | > 75           | > 92           |
 | > 45-64        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 38           | > 81           | > 96           |
 | > 65-74        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 64           | > 74           | > 94           |
 | > 75-84        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 66           | > 70           | > 98           |
 | > 85 and over  |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 60           | > 77           | > 98           |
 | > Total        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 53           | > 77           | > 91           |
 | > 0-44         |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 66           | > 70           | > 98           |
 | > 45-64        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 62           | > 64           | > 94           |
 | > 65-74        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 49           | > 66           | > 94           |
 | > 75-84        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male 85 | > 45           | > 66           | > 94           |
 | > and over     |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 47           | > 74           | > 96           |
 | > Total        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 53           | > 70           | > 89           |
 | > 0-44         |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 55           | > 75           | > 94           |
 | > 45-64        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 57           | > 79           | > 98           |
 | > 65-74        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 49           | > 64           | > 91           |
 | > 75-84        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 57           | > 72           | > 96           |
 | > 85 and over  |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 51           | > 68           | > 100          |
 | > Total        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > median %     | > 54           | > 73           | > 94           |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > mean %       | > 54           | > 72           | > 95           |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 
 Table 1: Prediction interval accuracy for all Australian age/gender
 groups.
@@ -281,75 +281,75 @@ too much uncertainty to be worthwhile. Table 2 shows the lengths of the
 prediction intervals for the spline, ETS, and weekly average. The spline
 intervals tend to be nearly the same length as those of the ETS for ages
 0 - 74 (the weekly average has a short length but is woefully
-inaccurate). It is in ages 75+ (and when aggregating across all age
+inaccurate). It is in ages 75%2B (and when aggregating across all age
 groups) that the spline intervals are longer than its counterparts. The
 significant increase in the uncertainty surrounding the older age
 categories is something that will be looked into.
 
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > **Country /  | > **Average    | > **ETS (PI    | > **spline (PI |
 | > Age group**  | > (PI          | > length)**    | > length)**    |
 |                | > length)**    |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 8.9          | > 20           | > 20           |
 | > 0-44         |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 18.6         | > 43           | > 43           |
 | > 45-64        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 24.9         | > 52           | > 53           |
 | > 65-74        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 37.8         | > 70           | > 78           |
 | > 75-84        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 70.3         | > 103          | > 148          |
 | > 85 and over  |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Female  | > 106.5        | > 143          | > 225          |
 | > Total        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 10.0         | > 21           | > 21           |
 | > 0-44         |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 23.6         | > 50           | > 53           |
 | > 45-64        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 36.0         | > 63           | > 72           |
 | > 65-74        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 45.1         | > 78           | > 93           |
 | > 75-84        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male 85 | > 60.2         | > 87           | > 118          |
 | > and over     |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Male    | > 107.2        | > 143          | > 210          |
 | > Total        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 13.8         | > 29           | > 29           |
 | > 0-44         |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 28.3         | > 66           | > 66           |
 | > 45-64        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 50.8         | > 81           | > 98           |
 | > 65-74        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 64.7         | > 105          | > 130          |
 | > 75-84        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 111.9        | > 135          | > 228          |
 | > 85 and over  |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > AUS: Total   | > 191.0        | > 202          | > 386          |
 | > Total        |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > median       | > 41.5         | > 74           | > 85           |
 | > length       |                |                |                |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 | > mean length  | > 56.1         | > 83           | > 115          |
-+----------------+----------------+----------------+----------------+
+%2B----------------%2B----------------%2B----------------%2B----------------%2B
 
 Table 2: Prediction interval length for all Australian age/gender
 groups.
