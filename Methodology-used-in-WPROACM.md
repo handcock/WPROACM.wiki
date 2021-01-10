@@ -222,14 +222,11 @@ average across all genders and age categories.
 |   AUS: Total  75-84      |   49           |   64           |   91           |
 |   AUS: Total    85 and over   |   57           |   72           |   96           |
 |   AUS: Total  Total    |   51           |   68           |   100          |
-|----------------|----------------|----------------|----------------|
-|   median %     |   54           |   73           |   94           |
-|----------------|----------------|----------------|----------------|
-|   mean %       |   54           |   72           |   95           |
-|----------------|----------------|----------------|----------------|
+|   **median %  **    |   ** 54 **           |   ** 73   **         |  **  94  **          |
+|    **mean %  **      |   ** 54   **         |  **  72     **       |   ** 95    **        |
 
-Table 1: Prediction interval accuracy for all Australian age/gender
-groups.
+ **Table 1: Prediction interval accuracy for all Australian age/gender
+groups. **
 
 [[/images/Figure_1.png | Figure 1: Weekly prediction intervals for Australian females aged 65-74.]]
 **Figure 1: Weekly prediction intervals for Australian females aged 65-74.**
