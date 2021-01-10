@@ -204,7 +204,7 @@ breakdown. The spline model significantly outperforms the ETS and weekly
 average across all genders and age categories.
 
 |  Country   |  Average   |  ETS| spline |
-| Age group  |  (PI %)    | (PI%) |  (PI%) |
+| Age group  |  (PI%)    | (PI%) |  (PI%) |
 | %---| %--- | %--- | %--- |
 |   AUS: Female  |   49           |   75           |   92           |
 |   0-44         |                |                |                |
