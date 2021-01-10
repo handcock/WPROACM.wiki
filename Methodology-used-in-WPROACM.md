@@ -87,7 +87,7 @@ recorded all-cause mortality while being smooth. The specific criterion
 for the last feature is to choose <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ "> to
 minimize the penalized square error (PSE):
 
-<img src="https://render.githubusercontent.com/render/math?math=">\text{PSE}_{\gamma}\left( \text{trend} \right) = \log\text{-}\text{restricted}\text{-}\text{likelihood}\ \left( y,X,\ t = 1,\ldots,\ T \right) %2B \gamma\int_{0}^{260}{\text{trend}^{''}\left\lbrack t \right\rbrack^{2}}\text{dt}\text{\ \ \ \ \ \ \ \ \ \ \ }\gamma\  > \ 0">
+<img src="https://render.githubusercontent.com/render/math?math=PSE_{\gamma}\left( c \right) = log-restricted-likelihood\  \left( y,X,\ t = 1,\ldots,\ T \right) %2B \gamma\int_{0}^{260}{\text{trend}^{''}\left\lbrack t \right\rbrack^{2}}\text{dt}\text{\ \ \ \ \ \ \ \ \ \ \ }\gamma\  > \ 0">
 
 where <img src="https://render.githubusercontent.com/render/math?math=\text{trend}^{''}\left\lbrack t \right\rbrack"> is the
 <img src="https://render.githubusercontent.com/render/math?math=2^{\text{nd}}"> derivative of <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ ">and
