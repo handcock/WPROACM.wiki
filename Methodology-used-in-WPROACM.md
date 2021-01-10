@@ -257,9 +257,8 @@ average across all genders and age categories.
 Table 1: Prediction interval accuracy for all Australian age/gender
 groups.
 
-![](media/Figure_1.png){width="7.067716535433071in"
+[/images/Figure_1.png){width="7.067716535433071in"
 height="7.013888888888889in"}
-
 
 Figure 1: Weekly prediction intervals for Australian females aged 65-74.
 
