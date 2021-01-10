@@ -4,7 +4,7 @@ December 30, 2020
 
 by
 
-## Bart Blackburn and Mark S. Handcock
+## Mark S. Handcock and Bart Blackburn
 
 These notes provide technical details on the statistical methods used to
 estimate excess deaths in WPR Member States during the COVID-19 pandemic
