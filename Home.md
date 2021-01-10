@@ -36,7 +36,7 @@ We maintain a set of online tutorials from our workshops for all of the **statne
 
 ### Questions?
 
-If you have questions about how to use **WPROACM** or interpret output, please share them with us by leaving a measage on this site or emailing handcock@stat.ucla.edu.
+If you have questions about how to use **WPROACM** or interpret output, please share them with us by leaving a measage on this site or emailing [handcock@stat.ucla.edu](mailto:handcock@stat.ucla.edu?subject=WPROACM).
 
 ### Bug reports and feature requests
 
