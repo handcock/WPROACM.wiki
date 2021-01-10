@@ -35,7 +35,7 @@ overdispersion in the counts. The overdispersion parameter is itself
 estimated from the data and the mean parameters <img src="https://render.githubusercontent.com/render/math?math=\lambda_{t}"> are
 modelled as
 
-\ \ \ \ \ \ \ \ \ \ <img src="https://render.githubusercontent.com/render/math?math=\log\ \lambda_{t}\  = c\left( t \right) %2B\text{trend}\left( t \right) \%2B X_{t}\beta">
+<img src="https://render.githubusercontent.com/render/math?math=\log\ \lambda_{t}\  = c\left( t \right) %2B\text{trend}\left( t \right) \%2B X_{t}\beta">
 
 where <img src="https://render.githubusercontent.com/render/math?math=c\left( t \right)"> represents the annual cycle in all-cause
 mortality and <img src="https://render.githubusercontent.com/render/math?math=trend\left( t \right)">is the curvilinear trend
