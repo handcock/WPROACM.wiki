@@ -1,12 +1,12 @@
 December 30, 2020
 
-**Notes on** **estimating excess deaths during the COVID-19 pandemic**
+# **Notes on** **estimating excess deaths during the COVID-19 pandemic**
 
-**using all-cause of mortality data.**
+# **using all-cause of mortality data.**
 
 by
 
-Bart Blackburn and Mark S. Handcock
+## Bart Blackburn and Mark S. Handcock
 
 These notes provide technical details on the statistical methods used to
 estimate excess deaths in WPR Member States during the COVID-19 pandemic
@@ -30,7 +30,7 @@ counts and expected counts for that week.
 To fix ideas, consider the case of females, aged 65-74 years in
 Australia. Let <img src="https://render.githubusercontent.com/render/math?math=y_{t}"> be the count for week <img src="https://render.githubusercontent.com/render/math?math=t = 1,\ldots,T"> with
 <img src="https://render.githubusercontent.com/render/math?math=t = 1,\ldots,\ 260"> being the period January 1, 2015 to December
-31^st^, 2020. We model <img src="https://render.githubusercontent.com/render/math?math=y_{t}"> as a random variable following a
+31st, 2020. We model <img src="https://render.githubusercontent.com/render/math?math=y_{t}"> as a random variable following a
 negative-binomial distribution with mean parameter <img src="https://render.githubusercontent.com/render/math?math=\lambda_{t}">. We
 make this choice rather than a Poisson distribution to account for
 overdispersion in the counts. The overdispersion parameter is itself
@@ -40,11 +40,11 @@ modelled as
 <img src="https://render.githubusercontent.com/render/math?math=\log\ \lambda_{t}\  = c\left( t \right) + \text{trend}\left( t \right) + X_{t}\beta">
 
 where <img src="https://render.githubusercontent.com/render/math?math=c\left( t \right)"> represents the annual cycle in all-cause
-mortality and <img src="https://render.githubusercontent.com/render/math?math=\text{trend}\left( t \right)\ ">is the curvilinear trend
+mortality and <img src="https://render.githubusercontent.com/render/math?math=trend\left( t \right)">is the curvilinear trend
 of all-cause mortality over time. The annual cycle <img src="https://render.githubusercontent.com/render/math?math=c\left( t \right)">
 is modeled as a cyclic cubic spline function (Wegman and Wright 1983) of
 time with a period of 52 weeks (that is,
-<img src="https://render.githubusercontent.com/render/math?math=c\left( t \right) = \ c\left( t + 52 \right)">). A spline is a piecewise
+<img src="https://render.githubusercontent.com/render/math?math=c\left( t \right) = \ c\left( t~~ +~~ 52 \right)">). A spline is a piecewise
 polynomial. Conceptually, one can imagine a high-degree polynomial
 capable of crossing through every data point. Such a polynomial would
 likely overfit the observed data, meaning it may not predict well using
@@ -59,7 +59,7 @@ best fits the recorded all-cause mortality while being smooth. The
 specific criterion for the last feature is to choose <img src="https://render.githubusercontent.com/render/math?math=c_{t}"> to minimize
 the penalized square error (PSE):
 
-<img src="https://render.githubusercontent.com/render/math?math=">\text{PSE}_{\tau}\left( c \right) = \log\text{-}\text{restricted}\text{-}\text{likelihood}\ \left( y,X,\ t = 1,\ldots,\ T \right) + \tau\int_{0}^{52}{c^{''}\left\lbrack s \right\rbrack^{2}}\text{ds}\text{\ \ \ \ \ \ \ \ \ \ \ }\tau\  > \ 0">
+<img src="https://render.githubusercontent.com/render/math?math=">PSE_{\tau}\left( c \right) = log-restricted-likelihood\ \left( y,X,\ t = 1,\ldots,\ T \right) + \tau\int_{0}^{52}{c^{''}\left\lbrack s \right\rbrack^{2}}ds\ \ \ \ \ \ \ \ \ \ \ \tau\  > \ 0">
 
 where <img src="https://render.githubusercontent.com/render/math?math=c^{''}\left\lbrack s \right\rbrack"> is the <img src="https://render.githubusercontent.com/render/math?math=2^{\text{nd}}">
 derivative of <img src="https://render.githubusercontent.com/render/math?math=c\left\lbrack s \right\rbrack"> and <img src="https://render.githubusercontent.com/render/math?math=\tau"> is a smoothing
