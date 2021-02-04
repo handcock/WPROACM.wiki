@@ -23,12 +23,13 @@ There are two ways to interact with the application (links are on the sidebar on
 2. Locally from the R command line.  This requires local installation of **R**, **WPROACM** and the packages it depends on.
 
 
+<!---
 ## Online tutorials
 
 * [WPROACM Tutorial](http://statnet.org/Workshops/WPROACM.pdf)
 
 We maintain a set of online tutorials from our workshops for all of the **statnet** packages on our website [statnet.org](http://statnet.org/Workshops).  If you're new to analysis these tutorials can help get you started.  
-
+-->
 
 ## Keep in touch!
 
