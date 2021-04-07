@@ -10,6 +10,8 @@ These notes provide technical details on the statistical methods used to
 estimate excess deaths in WPR Member States during the COVID-19 pandemic
 using all-cause of mortality data.
 
+A PDF version of these notes is available [here](files/WPROACM_Methodology.pdf "Statistical Methodology PDF").
+
 We consider the case where we have multiple time-series of all-cause
 mortality counts from each member state for each week from January 1,
 2015 to a recent date. For some states we will have only monthly data,
