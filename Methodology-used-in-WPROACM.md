@@ -110,7 +110,7 @@ Validation criterion. The model allows for arbitrary time-varying
 covariates, <img src="https://render.githubusercontent.com/render/math?math=X_{t}."> Including both the date and period allows for the
 model to detect trends across years and within years.
 
-~~Poisson~~ Negative-binomial regression is a natural choice in that we
+Negative-binomial regression is a natural choice in that we
 are seeking to estimate the death count during any time frame.
 Negative-binomial is preferred to Poisson regression because it allows
 for overdispersion, and it can also account for instances of low or zero
@@ -168,148 +168,7 @@ week in which the data set was obtained and the week in which the death
 occurred. We can model this relationship and use it to adjust the
 estimates, if necessary.
 
-*Validation*
-
-The model attempts to forecast all-cause mortality counts for each week
-of 2020, assuming no pandemic has occurred. Since the discrepancy
-between actual counts and expected counts is the sought after estimate
-of excess mortality in 2020, it is vital the model makes accurate
-predictions. One way to validate the accuracy of the model is to use it
-to predict the number of all-cause deaths during 2019, a year in which
-there would be no 'excess' mortality. The model is trained on data from
-January 1, 2015 through December 31, 2018, and then predictions are made
-on a weekly basis for 2019. The closer the predicted counts are to the
-observed counts, the better the model is performing.
-
-The goal of the method is to construct intervals of values for excess
-deaths that include the
-
-The model has been validated across all age groups, genders, and
-countries, but to keep with the example used earlier of females aged
-65-74 years in Australia, we present those results. Figure 1 below shows
-the 95% prediction intervals for the current model ("spline") as well as
-
-for an exponential smoothing model ("ETS") and the weekly average. The
-actual weekly counts are denoted by the black dots, showing that the
-spline model fails to capture the true count just twice (including once
-by a hair) out of 53 periods (96% accurate). Compare this with the ETS
-model which captures the actual count within its 95% prediction interval
-43 of 53 times (81% accurate). The weekly average fairs far worse. As is
-evident from Figure 1, the lengths of the spline intervals are on par
-with the lengths of the ETS intervals, meaning the higher accuracy of
-the spline model is not because it casts a wider range of predictions.
-
-The accuracy of the current model is not solely for the females aged
-65-74. Table 1 shows percent accuracy (i.e., how often the prediction
-interval contains the actual value) for each Australian demographic
-breakdown. The spline model significantly outperforms the ETS and weekly
-average across all genders and age categories.
-
-|  **Country: Age group**   |  **Average (PI %)**   |  **ETS (PI %)** | **spline (PI %)** |
-| :---| :--- | :--- | :--- |
-|   AUS: Female 0-44 |   49           |   75           |   92           |
-|   AUS: Female  45-64  |   55           |   75           |   92           |
-|   AUS: Female 65-74  |   38           |   81           |   96           |
-|   AUS: Female 75-84 |   64           |   74           |   94           |
-|   AUS: Female 85 and over |   66           |   70           |   98           |
-|   AUS: Female Total |   60           |   77           |   98           |
-|   AUS: Male  0-44   |   53           |   77           |   91           |
-|   AUS: Male 45-64     |   66           |   70           |   98           |
-|   AUS: Male 65-74     |   62           |   64           |   94           |
-|   AUS: Male 75-84      |   49           |   66           |   94           |
-|   AUS: Male 85 and over |   45           |   66           |   94           |
-|   AUS: Male Total      |   47           |   74           |   96           |
-|   AUS: Total  0-44   |   53           |   70           |   89           |
-|   AUS: Total  45-64 |   55           |   75           |   94           |      |
-|   AUS: Total  75-84      |   49           |   64           |   91           |
-|   AUS: Total    85 and over   |   57           |   72           |   96           |
-|   AUS: Total  Total    |   51           |   68           |   100          |
-|   **median %**    |   **54**           |   **73**         |  **94**          |
-|    **mean %**      |   **54**         |  **72**       |   **95**        |
-
- **Table 1: Prediction interval accuracy for all Australian age/gender
-groups.**
-
-[[/images/Figure_1.png | Figure 1: Weekly prediction intervals for Australian females aged 65-74.]]
-**Figure 1: Weekly prediction intervals for Australian females aged 65-74.**
-
-Another way to check the validity of the model is to look at the length
-of the prediction intervals. The intervals should be long enough to
-capture the true values most of the time, but intervals too long leave
-too much uncertainty to be worthwhile. Table 2 shows the lengths of the
-prediction intervals for the spline, ETS, and weekly average. The spline
-intervals tend to be nearly the same length as those of the ETS for ages
-0 - 74 (the weekly average has a short length but is woefully
-inaccurate). It is in ages 75%2B (and when aggregating across all age
-groups) that the spline intervals are longer than its counterparts. The
-significant increase in the uncertainty surrounding the older age
-categories is something that will be looked into.
-
-|  **Country: Age group**   |  **Average (PI %)**   |  **ETS (PI %)** | **spline (PI %)** |
-| :---| :--- | :--- | :--- |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Female  | > 8.9          | > 20           | > 20           |
-| > 0-44         |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Female  | > 18.6         | > 43           | > 43           |
-| > 45-64        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Female  | > 24.9         | > 52           | > 53           |
-| > 65-74        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Female  | > 37.8         | > 70           | > 78           |
-| > 75-84        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Female  | > 70.3         | > 103          | > 148          |
-| > 85 and over  |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Female  | > 106.5        | > 143          | > 225          |
-| > Total        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Male    | > 10.0         | > 21           | > 21           |
-| > 0-44         |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Male    | > 23.6         | > 50           | > 53           |
-| > 45-64        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Male    | > 36.0         | > 63           | > 72           |
-| > 65-74        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Male    | > 45.1         | > 78           | > 93           |
-| > 75-84        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Male 85 | > 60.2         | > 87           | > 118          |
-| > and over     |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Male    | > 107.2        | > 143          | > 210          |
-| > Total        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Total   | > 13.8         | > 29           | > 29           |
-| > 0-44         |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Total   | > 28.3         | > 66           | > 66           |
-| > 45-64        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Total   | > 50.8         | > 81           | > 98           |
-| > 65-74        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Total   | > 64.7         | > 105          | > 130          |
-| > 75-84        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Total   | > 111.9        | > 135          | > 228          |
-| > 85 and over  |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > AUS: Total   | > 191.0        | > 202          | > 386          |
-| > Total        |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > median       | > 41.5         | > 74           | > 85           |
-| > length       |                |                |                |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-| > mean length  | > 56.1         | > 83           | > 115          |
-%2B----------------%2B----------------%2B----------------%2B----------------%2B
-
-**Table 2: Prediction interval length for all Australian age/gender**
-groups.
+A PDF version of these notes, including a validation study is available [here](files/WPROACM_Methodology.pdf "Statistical Methodology PDF").
 
 **References**
 
