@@ -1,10 +1,10 @@
-# About WPROACM
+# About the World Health Organization (WHO) WPRO all cause of mortality and excess death calculator
 
-**WPROACM** is a graphical user interface for the monitoring of All Cause mortality and Excess Deaths.  
+**[WHO all cause of mortality and excess death calculator](https://worldhealthorg.shinyapps.io/WPRO-all-cause-of-mortality-and-excess-death-calculator/** is a graphical user interface for the monitoring of All Cause mortality and Excess Deaths.  
 
 Using the [Shiny](http://shiny.rstudio.com/) framework, we have built an application that runs in a web browser and gives the user access to powerful visualization, analysis and modeling of All Cause mortality and Excess Death statistics, without requiring software installation or knowledge of programming in R.  The typical analysis workflow is represented by a series of tabs along the top of the screen, with additional options in tabs within each page.  There are context-specific _help_ buttons.
 
-This GUI-based access to data analysis and visualizaton tools is useful for public health staff who want quick, easy access to plots, tables and analysis results.
+This GUI-based access to data analysis and visualization tools is useful for public health staff who want quick, easy access to plots, tables and analysis results.
 
 With **WPROACM** you can:
 
