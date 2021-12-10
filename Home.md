@@ -18,7 +18,7 @@ With **WPROACM** you can:
 
 There are two ways to interact with the application (links are on the sidebar on the right).  
 
-1. Online, via the [shinyapps.io server](https://handcock.shinyapps.io/WPROACM).  This requires no local software installation, the app runs entirely in a browser window.
+1. Online, via the [WHO WPRO shinyapps.io server](https://worldhealthorg.shinyapps.io/WPRO-all-cause-of-mortality-and-excess-death-calculator/).  This requires no local software installation, the app runs entirely in a browser window.
 
 2. Locally from the R command line.  This requires local installation of **R**, **WPROACM** and the packages it depends on.
 
@@ -37,7 +37,7 @@ We maintain a set of online tutorials from our workshops for all of the **statne
 
 ### Questions?
 
-If you have questions about how to use **WPROACM** or interpret output, please share them with us by leaving a message on this site or emailing Duan Mengjuan [duanm@who.int](mailto:duanm@who.int?subject=[WPROACM]) or WP RO HII [wprohii@who.int](mailto:wprohii@who.int?subject=[WPROACM]). For technical information on the methodology please email [handcock@stat.ucla.edu](mailto:handcock@stat.ucla.edu?subject=[WPROACM]).
+If you have questions about how to use **WPROACM** or interpret output, please share them with us by leaving a message on this site or emailing  [Duan Mengjuan](mailto:duanm@who.int?subject=[WPROACM]) or the [WHO WPRO Health Information and Intelligence Unit](mailto:wprohii@who.int?subject=[WPROACM]). For technical information on the methodology please email [Mark S. Handcock](mailto:handcock@stat.ucla.edu?subject=[WPROACM]) at UCLA.
 
 ### Bug reports and feature requests
 
