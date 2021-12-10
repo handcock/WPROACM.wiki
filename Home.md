@@ -37,8 +37,6 @@ We maintain a set of online tutorials from our workshops for all of the **statne
 
 ### Questions?
 
-duanm@who.int; WP RO HII wprohii@who.int).
-
 If you have questions about how to use **WPROACM** or interpret output, please share them with us by leaving a message on this site or emailing Duan Mengjuan [duanm@who.int](mailto:duanm@who.int?subject=[WPROACM]) or WP RO HII [wprohii@who.int](mailto:wprohii@who.int?subject=[WPROACM]). For technical information on the methodology please email [handcock@stat.ucla.edu](mailto:handcock@stat.ucla.edu?subject=[WPROACM]).
 
 ### Bug reports and feature requests
